@@ -1,6 +1,6 @@
 ---
 name: transition-principles
-description: Sets the four values of any UI transition (duration, easing, scale and movement) from the size of the element, so every menu, tooltip, popover, dialog and sheet opens and closes the same way. Use when building or fixing an element that appears, disappears or opens from a trigger, or when a transition feels slow, floaty, cheap or "off". Triggers on transition, open animation, enter, exit, popover, dropdown, menu, tooltip, dialog, modal, sheet, drawer, duration, easing, ease-out, scale, translate, "feels slow", "feels off".
+description: Sets the four values of every UI transition (duration, easing, scale and movement) from the size of the element. Use when building, fixing or reviewing anything that appears, disappears or opens from a trigger, such as a menu, tooltip, popover, dialog, modal, sheet or toast, or when a transition feels slow, floaty, cheap or off. Triggers on transition, open animation, enter, exit, dropdown, popover, tooltip, dialog, modal, duration, easing, ease-out, scale, translate, "feels slow", "feels off".
 ---
 
 # Transition principles
@@ -16,9 +16,9 @@ When a case is not in the tables, apply that rule.
 
 | Size | Examples | Footprint |
 | --- | --- | --- |
-| Small | Tooltip, badge, toast icon, kbd hint | Under ~200px on its longest side |
-| Medium | Dropdown, select list, popover, context menu, command menu item list | ~200–500px |
-| Large | Dialog, modal, sheet content, full-height panel | Over ~500px, or covers a large part of the viewport |
+| Small | Tooltip, badge, toast icon, kbd hint | Under 200px on its longest side |
+| Medium | Dropdown, select list, popover, context menu | 200px to 500px |
+| Large | Dialog, modal, sheet content, side panel | Over 500px |
 
 Classify by the element that animates, never by the trigger.
 If you cannot tell, use Medium.
@@ -28,11 +28,10 @@ If you cannot tell, use Medium.
 | Size | Enter | Exit |
 | --- | --- | --- |
 | Small | 150ms | 100ms |
-| Medium | 200–250ms, default 250ms | 150ms |
-| Large | 250ms | 150–200ms |
+| Medium | 250ms | 150ms |
+| Large | 250ms | 150ms |
 
-- Never go above 300ms for an element that opens from a user action. At 300ms the user is already waiting for it.
-  The common rushed value is 300ms with linear easing; it reads as sluggish even though it sounds short.
+- Never go to 300ms or above for an element that opens from a user action. The common rushed value is 300ms with linear easing; it reads as sluggish even though it sounds short.
 - Exits are always shorter than enters. The user has already decided to leave; making them watch the exit is a delay they did not ask for.
 - An element opened 100+ times a day, or from a keyboard shortcut, gets no transition at all. Repetition turns any duration into lag.
 
@@ -46,7 +45,7 @@ If you cannot tell, use Medium.
 
 - Never use `linear` for UI. It starts and stops at full speed, which reads as mechanical.
 - Never use `ease-in` on UI. It starts slow, so the first frames, the ones the user is watching, show almost nothing. That is what makes a transition feel late.
-- Never use the built-in `ease-out` keyword. It is too weak to look different from linear at 250ms.
+- Never use the built-in `ease-out` keyword. Its curve is too weak: at 250ms it barely looks different from linear.
 - Use the same curve for every element that enters. A product where each popover eases differently feels unfinished even when no single curve is wrong.
 
 Why ease-out: the element moves fastest at the start, so it appears immediately, then slows into place the way a real object settles. It answers the click at once.
@@ -83,7 +82,7 @@ Why ease-out: the element moves fastest at the start, so it appears immediately,
 
 ## Fixed sets to copy
 
-Use these exactly unless the element falls outside the table above.
+Use these exactly. They are the tables above applied to the most common elements.
 
 | Element | Duration | Easing | Scale from | Travel |
 | --- | --- | --- | --- | --- |
