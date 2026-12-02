@@ -56,3 +56,7 @@ When it reviews existing code, it lists each change as the old value, the new va
 
 Elements that appear, disappear or open from a trigger: tooltips, dropdowns, selects, popovers, dialogs, modals, sheets and toasts.
 It does not cover page transitions, scroll animations or layout animations.
+
+## License
+
+MIT
