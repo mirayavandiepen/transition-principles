@@ -7,6 +7,10 @@ Every transition is four values: duration, easing, scale and movement.
 Without a skill, the agent guesses each one again every time.
 With this skill, it picks all four from the size of the element.
 
+[![The same four components without and with the skill](assets/transition-principles.gif)](assets/transition-principles.mp4)
+
+Click the preview for the full 4K video with sound.
+
 ## What changes
 
 The same dropdown, built by an agent without and with the skill:
